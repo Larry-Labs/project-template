@@ -1,1 +1,19 @@
+# 操作系统和编辑器的本地文件
 .DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# 环境文件与可提交的样例
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+!.env.*.template
+
+# 依赖缓存、构建目录和临时导出按工程补充。
+# 项目确认整个目录只包含本地临时文件时，可以启用以下规则。
+# /output/
+# /tmp/

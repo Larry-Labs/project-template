@@ -1,41 +1,58 @@
-# 通用研发项目目录模板
+# 项目名称
 
-这套模板适合个人项目和团队研发。可以用在 Web、后端、桌面、移动端、嵌入式和软硬件联合项目，也可以用于只有文档和交付物的小项目。
-
-**从 [通用项目模板](template/README.md) 开始。** 复制整个 `template/`，改成项目名，再填写项目首页。单人项目先填目标、完成标准、下一步和关键链接，遇到需要交接或追溯的内容再使用对应的表单。
-
-- [目录与归档指南](directory-guide.md) 给出了各目录的详细展开、容易混放的文件，以及版本和权限规则。
-- [工程布局参考](engineering-layout.md) 给出了单仓、多仓、Web、软硬件联合等布局和主流工具链的原生路径。
-
-## 可复制的目录
-
-```text
-template/
-├── .gitignore                      # 常见本地杂项和环境文件的忽略规则
-├── README.md                       # 项目首页和入口
-├── AGENTS.md                       # AI 协作入口和任务维护约定
-├── src/                            # 默认源码目录，按框架约定调整
-├── tests/                          # 默认可执行测试目录
-├── task/                           # 一个任务一个目录，各有一份 todo.md
-└── docs/
-    ├── project/                    # 计划、风险、会议和项目决策
-    ├── requirements/               # 需求、验收标准和参考资料
-    ├── design/                     # 系统设计、工程入口和技术决策
-    ├── verification/               # 测试记录、报告和验收
-    ├── releases/                   # 版本清单、交付说明和移交
-    └── operations/                 # 运行手册，有运维需求时填写
-```
-
-项目首页链接到 [任务入口](template/task/README.md) 和各类资料的起步表单。已建好 `meetings/`、`references/`、`decisions/` 和 `reports/`。模板中的空目录用 `.gitkeep` 保留，便于用 Git 分发。
-
-## 工程放哪里
-
-| 你的情况 | 放法 |
+| 项目概况 | 内容 |
 | --- | --- |
-| 一个项目就是一个 Git 仓库 | 工程沿用原仓库布局，把适合在仓库共享的项目资料放进 `docs/`，从根 README 链过去 |
-| 一个产品同时做硬件、固件、上位机或云端 | 用模板做项目总入口。工程可以分别放在 `engineering/` 下，也可以在各自的仓库中独立维护 |
-| 公司已经有飞书、研发平台、缺陷系统和制品库 | 直接引用各系统的正式页面。整套模板可以映射成知识库导航，也可以留在本地供项目负责人使用 |
+| 要解决的问题 | 待填写 |
+| 本次范围与预计交付物 | 待填写 |
+| 完成标准 | 待填写，可链接需求或验收约定 |
+| 负责人和协作者 | 待填写 |
+| 当前状态与下一步 | 待填写 |
+| 最近更新 | YYYY-MM-DD |
 
-接入新项目时，用框架脚手架生成源码和构建配置，再合并模板文件和双方的 `.gitignore`。`scripts/`、`deploy/`、`output/`、`tests/fixtures/` 按实际需要创建。工程路径建议用稳定的英文名，旧版 IDE、烧录工具或脚本有路径限制时，把真实工程放到短英文路径，在项目首页登记入口。
+## 日常入口
 
-项目管理资料参考欧盟 PM² 的模板。研发目录结合具体工具链的官方文档，来源见 [工程布局参考](engineering-layout.md)。[欧盟委员会 PM² 模板](https://pm2.europa.eu/pm2-artefacts_en)
+| 入口 | 地址或相对路径 | 维护人 |
+| --- | --- | --- |
+| 任务执行记录 | [打开任务目录](task/README.md) | 各任务负责人 |
+| 团队任务看板（如有） | 待填写 | 待填写 |
+| 代码、固件或设计工程 | 待填写 | 待填写 |
+| 项目资料平台 | 待填写 | 待填写 |
+| 测试、制品或发布平台 | 待填写 | 待填写 |
+
+需要跨会话继续做的任务，在 `task/` 下建立独立目录。AI 协作约定见 [AGENTS.md](AGENTS.md)。
+
+## 目录说明
+
+`docs/` 存放项目日常维护的资料。新资料按下面的用途归位，已有正式版本可以直接引用其位置或链接。
+
+| 目录 | 放什么 | 从哪里开始 |
+| --- | --- | --- |
+| `src/` | 应用、库或固件源码，按所用框架组织 | 有框架专用目录时沿用其布局 |
+| `tests/` | 单元、集成等可运行的测试及相关样例 | 正式测试报告放在 `docs/verification/reports/` |
+| `task/` | 每个任务一个目录，`todo.md` 记录目标、进展、实际验证、阻塞和下一步 | [任务使用说明](task/README.md) |
+| `task/_template/` | 新建任务时复制的起步文件 | [todo.md 模板](task/_template/todo.md) |
+| `docs/project/` | 项目计划、里程碑、风险和范围变更 | [计划与风险](docs/project/plan-and-risks.md) |
+| `docs/project/meetings/` | 会议纪要、评审结论和行动项 | 可以按日期命名，例如 `YYYY-MM-DD-design-review.md` |
+| `docs/requirements/` | 正式需求、范围和可验证的验收标准 | [需求与验收标准](docs/requirements/requirements-and-acceptance.md) |
+| `docs/requirements/references/` | 可共享的规格书、标准、器件手册和调研参考 | 在需求文档中登记来源和版本 |
+| `docs/design/` | 系统设计、模块职责、接口说明和工程入口 | [系统设计与工程入口](docs/design/system-design.md) |
+| `docs/design/decisions/` | 已确认的技术选择、原因和影响 | [技术决策记录](docs/design/decisions/decision-record.md) |
+| `docs/verification/` | 验证安排、验收范围和正式结论 | [验证与验收记录](docs/verification/verification-and-acceptance.md) |
+| `docs/verification/reports/` | 每轮测试报告、复验结果与证据链接 | 可按版本、板卡或测试批次命名 |
+| `docs/releases/` | 正式发布的版本组合、制品入口和移交记录 | [发布清单](docs/releases/release-manifest.md) · [移交与结项](docs/releases/handover-and-closeout.md) |
+| `docs/operations/` | 部署操作、日常维护、排障、备份与恢复 | [运行手册](docs/operations/runbook.md) |
+
+例如，固件修改在 `task/<任务>/todo.md` 记「编译通过，待上板」。上板后，把正式测试报告放进 `docs/verification/reports/`，再从任务记录链接过去。
+
+## 工程接入
+
+模板提供 `src/` 和 `tests/` 作为默认起点。采用框架脚手架时，源码、测试和构建配置跟随工具链约定。例如 ESP-IDF 通常使用 `main/`、`components/`，PlatformIO 的测试目录通常是 `test/`。多个工程共用一个仓库时，可以按实际模块建立 `apps/web/`、`apps/api/`、`firmware/` 或 `hardware/`。在项目首页登记对应入口和构建目录。
+
+| 需要存放 | 可选目录 |
+| --- | --- |
+| 可重复运行的辅助脚本 | `scripts/` 或项目已有的 `tools/` |
+| 部署配置和脚本 | `deploy/` 或项目已有的基础设施仓库 |
+| 草稿、导出、截图和预览 | `output/`，正式验收与交付在 `docs/` 登记 |
+| 可共享的测试样例 | `tests/fixtures/` 或工具链约定路径 |
+
+根 `.gitignore` 已覆盖常见本地杂项和 `.env` 文件，保留环境样例。接入工程时合并工具链的忽略规则。按项目实际用途判断是否忽略 `output/` 或其他产物目录。
