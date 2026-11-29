@@ -27,6 +27,8 @@
 
 | 目录 | 放什么 | 从哪里开始 |
 | --- | --- | --- |
+| `src/` | 应用、库或固件源码，按所用框架组织 | 有框架专用目录时沿用其布局 |
+| `tests/` | 单元、集成等可运行的测试及相关样例 | 正式测试报告放在 `docs/verification/reports/` |
 | `task/` | 每个任务一个目录，`todo.md` 记录目标、进展、实际验证、阻塞和下一步 | [任务使用说明](task/README.md) |
 | `task/_template/` | 新建任务时复制的起步文件 | [todo.md 模板](task/_template/todo.md) |
 | `docs/project/` | 项目计划、里程碑、风险和范围变更 | [计划与风险](docs/project/plan-and-risks.md) |
@@ -44,7 +46,7 @@
 
 ## 工程接入
 
-单工程把源码、测试和构建配置放在框架约定的位置。多个工程共用一个仓库时，可以按实际模块建立 `apps/web/`、`apps/api/`、`firmware/` 或 `hardware/`。在项目首页登记对应入口和构建目录。
+模板提供 `src/` 和 `tests/` 作为默认起点。采用框架脚手架时，源码、测试和构建配置跟随工具链约定。例如 ESP-IDF 通常使用 `main/`、`components/`，PlatformIO 的测试目录通常是 `test/`。多个工程共用一个仓库时，可以按实际模块建立 `apps/web/`、`apps/api/`、`firmware/` 或 `hardware/`。在项目首页登记对应入口和构建目录。
 
 | 需要存放 | 可选目录 |
 | --- | --- |

@@ -14,6 +14,8 @@ template/
 ├── .gitignore                      # 常见本地杂项和环境文件的忽略规则
 ├── README.md                       # 项目首页和入口
 ├── AGENTS.md                       # AI 协作入口和任务维护约定
+├── src/                            # 默认源码目录，按框架约定调整
+├── tests/                          # 默认可执行测试目录
 ├── task/                           # 一个任务一个目录，各有一份 todo.md
 └── docs/
     ├── project/                    # 计划、风险、会议和项目决策

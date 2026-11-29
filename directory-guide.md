@@ -9,6 +9,8 @@
 ├── .gitignore
 ├── README.md
 ├── AGENTS.md
+├── src/                         # 默认放源码
+├── tests/                       # 默认放可执行测试
 ├── task/
 │   ├── README.md
 │   └── _template/todo.md
